@@ -13,6 +13,8 @@
     "exclude": [
       "/assets/*",
       "/styles.css",
+      "/dark.css",
+      "/theme.js",
       "/main.js",
       "/analytics.js",
       "/api/*",
@@ -38,6 +40,7 @@
   },
   "mimeTypes": {
     ".webp": "image/webp",
+    ".woff2": "font/woff2",
     ".json": "application/json"
   }
 }

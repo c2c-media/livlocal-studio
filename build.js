@@ -110,14 +110,20 @@ function header(active) {
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(SITE.name)} home">
-      <img class="brand-mark" src="/assets/hoop-badge.png?v=2" alt="" width="36" height="38">
-      <span class="brand-text">${esc(SITE.name)}</span>
+      <picture class="brand-lockup">
+        <source data-dark-logo media="(prefers-color-scheme: dark)" srcset="/assets/lockup-dark.png">
+        <img src="/assets/lockup-light.png" alt="" width="564" height="211">
+      </picture>
     </a>
     <nav class="site-nav" aria-label="Main">
       ${links}
       <a class="nav-link" href="/cart.html">Cart<span class="cart-count" data-cart-count hidden>0</span></a>
       ${socialLinks({ className: 'social--nav' })}
     </nav>
+    <div class="theme-switch" role="group" aria-label="Color theme" data-theme-switch hidden>
+      <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+    </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
@@ -201,7 +207,9 @@ function layout({
 <meta name="theme-color" content="#9C4A32">
 <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2" sizes="180x180">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=brand-1">
+<link rel="stylesheet" href="/dark.css" id="dark-theme" media="(prefers-color-scheme: dark)">
+<script src="/theme.js"></script>
 <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -584,22 +592,6 @@ function home() {
     <h1>${(content.copy.heroHeadlineLines || [content.copy.heroHeadline]).map(esc).join('<br>')}</h1>
     <div class="btn-row">
       <a class="btn btn-primary" href="${esc(content.copy.heroPrimaryCta.href)}">${esc(content.copy.heroPrimaryCta.label)}</a>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="props">
-      ${content.copy.valueProps
-        .map(
-          (v, i) => `<div class="prop">
-        <span class="prop-icon">${[ICON.scissors, ICON.spool, ICON.heart][i] || ICON.heart}</span>
-        <h3>${esc(v.title)}</h3>
-        <p>${esc(v.body)}</p>
-      </div>`
-        )
-        .join('')}
     </div>
   </div>
 </section>

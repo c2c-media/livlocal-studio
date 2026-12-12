@@ -1,0 +1,26 @@
+:root {
+  --clay: #D98A6E;
+  --clay-hover: #E39B80;
+  --clay-tint: #3A2A24;
+  --sage: #9DB192;
+  --sage-tint: #2A3128;
+  --gold: #D9B25E;
+  --gold-tint: #332C1D;
+  --canvas: #3E2B19;
+  --surface: #1F1C16;
+  --surface-alt: #262219;
+  --ink: #F5F1EA;
+  --ink-soft: #B0A79B;
+  --border: #332E25;
+  --border-strong: #443D31;
+  --danger: #E97366;
+  --focus: #7FB0F5;
+  --contrast-line: #5E7885;
+  --contrast-line-strong: #8FAEBE;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 12px rgba(0, 0, 0, .3);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, .4), 0 12px 28px rgba(0, 0, 0, .35);
+}
+.site-header, .section-alt { background: #17150F; }
+.step-num { color: var(--gold); background: var(--gold-tint); }
+.cta-band { background: #0F0D0A; }
+#made-by-hand h2 { color: var(--ink); }
