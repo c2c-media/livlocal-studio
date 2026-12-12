@@ -110,7 +110,7 @@ function header(active) {
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(SITE.name)} home">
-      <img class="brand-mark" src="/assets/hoop-badge.png" alt="" width="36" height="38">
+      <img class="brand-mark" src="/assets/hoop-badge.png?v=2" alt="" width="36" height="38">
       <span class="brand-text">${esc(SITE.name)}</span>
     </a>
     <nav class="site-nav" aria-label="Main">
@@ -199,7 +199,7 @@ function layout({
 <meta property="og:image:alt" content="${esc(fullTitle)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#9C4A32">
-<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.png?v=2" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2" sizes="180x180">
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">${JSON.stringify({
