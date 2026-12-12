@@ -11,7 +11,7 @@ function setup({ saved = null, systemDark = false, blocked = false } = {}) {
   const windowEvents = {};
   const systemEvents = {};
   const stylesheet = { media: '' };
-  const source = { media: '' };
+  const sources = [{ media: '' }, { media: '' }];
   const buttons = ['light', 'dark'].map((themeChoice) => ({
     dataset: { themeChoice },
     setAttribute(name, value) { this[name] = value; },
@@ -34,8 +34,8 @@ function setup({ saved = null, systemDark = false, blocked = false } = {}) {
   };
   const document = {
     getElementById() { return stylesheet; },
-    querySelector(selector) { return selector === '[data-dark-logo]' ? source : controls; },
-    querySelectorAll() { return buttons; },
+    querySelector() { return controls; },
+    querySelectorAll(selector) { return selector === '[data-dark-logo]' ? sources : buttons; },
     addEventListener(name, fn) { documentEvents[name] = fn; },
   };
   const window = {
@@ -46,7 +46,7 @@ function setup({ saved = null, systemDark = false, blocked = false } = {}) {
   vm.runInNewContext(script, { document, window, console: { warn() {} } });
   documentEvents.DOMContentLoaded();
   return {
-    stylesheet, source, buttons, controls, system, systemEvents, windowEvents,
+    stylesheet, sources, buttons, controls, system, systemEvents, windowEvents,
     choose(theme) {
       click({ target: { closest() { return buttons.find((button) => button.dataset.themeChoice === theme); } } });
     },
@@ -60,7 +60,7 @@ test('follows the system until a choice is made and preserves the choice', () =>
   assert.equal(app.buttons[1]['aria-pressed'], 'true');
   app.choose('light');
   assert.equal(app.stylesheet.media, 'not all');
-  assert.equal(app.source.media, 'not all');
+  assert.ok(app.sources.every((source) => source.media === 'not all'));
   assert.equal(app.saved(), 'light');
   app.system.matches = false;
   app.systemEvents.change();
@@ -73,11 +73,11 @@ test('updates other tabs and works when storage is unavailable', () => {
   assert.equal(app.stylesheet.media, 'all');
   app.windowEvents.storage({ key: 'livlocal-theme', newValue: 'light' });
   assert.equal(app.stylesheet.media, 'not all');
-  assert.equal(app.source.media, 'not all');
+  assert.ok(app.sources.every((source) => source.media === 'not all'));
 
   const blocked = setup({ blocked: true });
   blocked.choose('dark');
   assert.equal(blocked.stylesheet.media, 'all');
-  assert.equal(blocked.source.media, 'all');
+  assert.ok(blocked.sources.every((source) => source.media === 'all'));
   assert.equal(blocked.controls.hidden, false);
 });

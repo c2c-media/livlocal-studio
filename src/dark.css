@@ -21,6 +21,7 @@
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, .4), 0 12px 28px rgba(0, 0, 0, .35);
 }
 .site-header, .section-alt { background: #17150F; }
+.site-footer, .home-page .hero + .section { background: #17150F; }
 .step-num { color: var(--gold); background: var(--gold-tint); }
 .cta-band { background: #0F0D0A; }
 #made-by-hand h2 { color: var(--ink); }

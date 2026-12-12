@@ -18,8 +18,9 @@
     var dark = preference ? preference === 'dark' : system.matches;
     var media = preference ? (dark ? 'all' : 'not all') : systemQuery;
     stylesheet.media = media;
-    var source = document.querySelector('[data-dark-logo]');
-    if (source) source.media = media;
+    document.querySelectorAll('[data-dark-logo]').forEach(function (source) {
+      source.media = media;
+    });
     document.querySelectorAll('[data-theme-choice]').forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.themeChoice === (dark ? 'dark' : 'light')));
     });

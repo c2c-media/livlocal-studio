@@ -111,9 +111,10 @@ function header(active) {
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(SITE.name)} home">
       <picture class="brand-lockup">
-        <source data-dark-logo media="(prefers-color-scheme: dark)" srcset="/assets/lockup-dark.png">
+        <source data-dark-logo media="(prefers-color-scheme: dark)" srcset="/assets/lockup-dark.png?v=2">
         <img src="/assets/lockup-light.png" alt="" width="564" height="211">
       </picture>
+      ${active === '/' ? '<img class="hero-lockup" src="/assets/lockup-dark.png?v=2" alt="" aria-hidden="true" width="564" height="211">' : ''}
     </a>
     <nav class="site-nav" aria-label="Main">
       ${links}
@@ -143,7 +144,10 @@ function footer() {
   return `<footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-col footer-brand">
-      <span class="brand-text">${esc(SITE.name)}</span>
+      <picture>
+        <source data-dark-logo media="(prefers-color-scheme: dark)" srcset="/assets/footer-lockup-dark.png">
+        <img class="footer-lockup" src="/assets/footer-lockup-light.png" alt="${esc(SITE.name)}" width="765" height="696">
+      </picture>
       <p>${esc(content.copy.tagline)}.</p>
     </div>
     <div class="footer-col">
@@ -207,9 +211,9 @@ function layout({
 <meta name="theme-color" content="#9C4A32">
 <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2" sizes="180x180">
-<link rel="stylesheet" href="/styles.css?v=brand-1">
-<link rel="stylesheet" href="/dark.css" id="dark-theme" media="(prefers-color-scheme: dark)">
-<script src="/theme.js"></script>
+<link rel="stylesheet" href="/styles.css?v=brand-2">
+<link rel="stylesheet" href="/dark.css?v=brand-2" id="dark-theme" media="(prefers-color-scheme: dark)">
+<script src="/theme.js?v=brand-2"></script>
 <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -233,6 +237,7 @@ ${body}
 </main>
 ${footer()}
 <script src="/main.js" defer></script>
+${active === '/' ? '<script src="/home-hero.js" defer></script>' : ''}
 </body>
 </html>`;
 }
@@ -654,7 +659,7 @@ function home() {
 
 </section>`;
 
-  return layout({ title: '', description: content.copy.heroSub, body, active: '/' });
+  return layout({ title: '', description: content.copy.heroSub, body, active: '/', bodyClass: 'home-page' });
 }
 
 function shop() {
