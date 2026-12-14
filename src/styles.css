@@ -176,7 +176,8 @@ p:last-child { margin-bottom: 0; }
 .mobile-nav a:last-child { border-bottom: 0; }
 .theme-switch[hidden] { display: none; }
 .theme-switch { display: flex; flex: none; gap: 2px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 2px; }
-.theme-switch button { background: transparent; color: var(--ink); border: 0; border-radius: 5px; padding: 8px; font: inherit; font-size: .75rem; cursor: pointer; }
+.theme-switch button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; background: transparent; color: var(--ink); border: 0; border-radius: 5px; cursor: pointer; }
+.theme-icon { display: block; width: 18px; height: 18px; }
 .theme-switch button[aria-pressed="true"] { background: var(--surface-alt); font-weight: 700; }
 
 /* --------------------------------- buttons -------------------------------- */
